@@ -1,11 +1,12 @@
 import { About } from "@/components/About";
 import { Capabilities } from "@/components/Capabilities";
 import { Contact } from "@/components/Contact";
+import { Featured } from "@/components/Featured";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Nav } from "@/components/Nav";
-import { Projects } from "@/components/Projects";
 import { StackMarquee } from "@/components/StackMarquee";
+import { WorkPan } from "@/components/WorkPan";
 
 export default function Home() {
   return (
@@ -13,7 +14,8 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Projects />
+        <Featured />
+        <WorkPan />
         <StackMarquee />
         <Capabilities />
         <About />
