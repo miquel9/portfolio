@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, EnvelopeSimple } from "@phosphor-icons/react";
+import { Check, Copy, EnvelopeSimple, GithubLogo, LinkedinLogo } from "@phosphor-icons/react";
 import { site, topics } from "@/lib/site";
 
 const field =
@@ -62,6 +62,20 @@ export function Contact() {
               {copied ? "Copiado" : "Copiar correo"}
             </button>
           </div>
+          <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+            <li>
+              <a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 underline-offset-4 hover:underline">
+                <GithubLogo size={22} />
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 underline-offset-4 hover:underline">
+                <LinkedinLogo size={22} />
+                LinkedIn
+              </a>
+            </li>
+          </ul>
         </div>
 
         <form

@@ -3,8 +3,8 @@ export const site = {
   name: "Miquel Navarrete",
   fullName: "Miquel Navarrete de Lanuza",
   email: "miquelndl@gmail.com",
-  github: "", // ej. "https://github.com/tu-usuario" (si está vacío no se muestra)
-  linkedin: "", // ej. "https://www.linkedin.com/in/tu-perfil"
+  github: "https://github.com/miquel9",
+  linkedin: "https://www.linkedin.com/in/navarretedelanuza",
   url: "https://miquelnavarrete.vercel.app",
 };
 
@@ -20,7 +20,6 @@ export type Project = {
   imageAlt: string;
   fit?: "cover" | "contain";
   position?: string;
-  href?: string;
 };
 
 export const featured: Project[] = [
@@ -37,26 +36,41 @@ export const featured: Project[] = [
     image: "/img/kinema.png",
     imageAlt:
       "Pantalla de calibración con un operador con los brazos levantados y las articulaciones marcadas con puntos azules",
-    fit: "cover",
-    position: "center 40%",
   },
   {
     id: "medidor",
     title: "Medidor",
     kind: "App Android que mide objetos con la cámara",
-    status: "Fase 6 de 7 completada",
+    status: "Prototipo en desarrollo",
     summary:
-      "Colocas una moneda o una tarjeta junto al objeto y la app calcula su tamaño real, con el margen de error incluido en el resultado.",
+      "Pones una tarjeta de tamaño normalizado junto al objeto y la app calcula sus medidas reales, con el margen de error incluido en el resultado.",
     detail:
-      "En un dataset sintético de 288 fotos el error medio fue de 0,35 mm. El núcleo de visión se valida en Python y se ejecuta en el propio móvil. Falta capturar el dataset real y añadir reconocimiento con ML.",
+      "En la foto de ejemplo detecta la tarjeta como referencia y mide la pieza roja: 44,1 por 28,6 mm. Todavía estoy afinando la precisión con fotos reales y preparando el reconocimiento con ML.",
     stack: ["Python", "Flutter", "OpenCV", "Calibración"],
-    image: "/img/medidor.jpg",
+    image: "/img/medida-raw.jpg",
     imageAlt:
-      "Moneda de un euro detectada, con una circunferencia azul y la etiqueta de la referencia sobre ella",
-    fit: "cover",
-    position: "center 42%",
+      "Una tarjeta bancaria y una pieza roja sobre una mesa de madera, antes de medir",
   },
 ];
+
+export const running = {
+  title: "Running la Safor",
+  kind: "App de escritorio para corredores",
+  status: "Proyecto de la UPV, en Java",
+  summary:
+    "Importa rutas GPX, las dibuja sobre un mapa y calcula ritmo, desnivel y calorías. Incluye un resumen mensual con objetivos, anotaciones sobre el mapa y tema claro u oscuro.",
+  stack: ["Java", "JavaFX", "Scene Builder", "GPX"],
+};
+
+export const arcade = {
+  title: "Mesa arcade",
+  kind: "Hardware con Arduino y C++",
+  status: "1er premio, Feria Tecnológica UPV 2024",
+  summary:
+    "Una mesa de juegos con una matriz de LEDs RGB y pantalla LCD. Modelé la carcasa en SketchUp, simulé el circuito en Tinkercad y la programé en C++ sobre Arduino: Snake y Tetris.",
+  detail: "Proyecto de Bachillerato en el IES La Patacona, curso 2023/24.",
+  stack: ["Arduino", "C++", "SketchUp", "Tinkercad"],
+};
 
 export const more: Project[] = [
   {
@@ -87,20 +101,6 @@ export const more: Project[] = [
     fit: "contain",
     position: "center",
   },
-  {
-    id: "running",
-    title: "Running la Safor",
-    kind: "App de escritorio para corredores",
-    status: "Proyecto de la UPV",
-    summary:
-      "Importa rutas GPX, las dibuja sobre un mapa y calcula ritmo, desnivel y calorías con un panel de estadísticas.",
-    detail: "",
-    stack: ["Java", "JavaFX", "GPX"],
-    image: "/img/running-dashboard.jpg",
-    imageAlt: "Panel con distancia total, tiempo, desnivel y objetivo mensual de un corredor",
-    fit: "cover",
-    position: "center top",
-  },
 ];
 
 export const capabilities = [
@@ -109,10 +109,10 @@ export const capabilities = [
     text: "Detectar personas, objetos y medidas en imágenes o vídeo, y convertir lo que ve la cámara en datos que un programa o un robot pueda usar.",
     proof: "Kinema Nexus, Medidor",
     tools: ["Python", "OpenCV", "YOLO"],
-    image: "/img/medidor.jpg",
-    alt: "Moneda detectada por visión por computador",
+    image: "/img/medida-anotada.jpg",
+    alt: "Tarjeta de referencia y pieza medida por visión por computador",
     fit: "cover" as const,
-    pos: "center 40%",
+    pos: "50% 52%",
   },
   {
     title: "Automatización con IA",
@@ -129,10 +129,10 @@ export const capabilities = [
     text: "Herramientas web y de escritorio para resolver un trabajo concreto de un negocio, desde la idea hasta que se usa cada día.",
     proof: "Presupuestos, Running la Safor",
     tools: ["React", "TypeScript", "Java"],
-    image: "/img/running-dashboard.jpg",
-    alt: "Panel de estadísticas de una aplicación de escritorio",
+    image: "/img/running/resumen-oscuro.jpg",
+    alt: "Resumen mensual de la aplicación de escritorio Running la Safor",
     fit: "cover" as const,
-    pos: "center top",
+    pos: "center",
   },
 ];
 

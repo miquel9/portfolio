@@ -78,7 +78,7 @@ export function Capabilities() {
             })}
           </ul>
 
-          <div className="relative hidden aspect-[4/5] self-start overflow-hidden rounded-[var(--r-surface)] border border-line bg-surface lg:sticky lg:top-28 lg:block">
+          <div className="relative hidden aspect-[4/3] self-start overflow-hidden rounded-[var(--r-surface)] border border-line bg-surface lg:sticky lg:top-28 lg:block">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={current.title}
@@ -92,7 +92,7 @@ export function Capabilities() {
                   src={current.image}
                   alt={current.alt}
                   fill
-                  sizes="420px"
+                  sizes="480px"
                   className={current.fit === "contain" ? "object-contain bg-[#1c1c1c] p-4" : "object-cover"}
                   style={{ objectPosition: current.pos }}
                 />
