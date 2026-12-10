@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { Cta } from "./Cta";
-import { VisionLens } from "./VisionLens";
+import { HeroStage } from "./HeroStage";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const lines = ["Hago que las", "máquinas vean", "y se muevan."];
@@ -52,7 +52,7 @@ export function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, delay: 0.3, ease }}
         >
-          <VisionLens />
+          <HeroStage />
         </motion.div>
       </div>
     </section>

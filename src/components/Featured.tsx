@@ -10,7 +10,7 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { arcade, featured, running, type Project } from "@/lib/site";
+import { arcade, f1gest, featured, running, type Project } from "@/lib/site";
 import { Showcase, type Shot } from "./Showcase";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -39,31 +39,13 @@ function CountUp({ to, decimals = 1, delay = 0.5 }: { to: number; decimals?: num
   return <span ref={ref}>{(0).toFixed(decimals).replace(".", ",")}</span>;
 }
 
-// Operador con el ángulo de cada codo medido sobre la imagen real.
-function KinemaFigure({ p }: { p: Project }) {
-  return (
-    <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--r-surface)] border border-line">
-      <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
-      <svg viewBox="0 0 1448 1086" className="absolute inset-0 h-full w-full" fill="none" aria-hidden="true">
-        <g stroke="#2845e0" strokeWidth="6" strokeLinecap="round">
-          <motion.path d="M231 587 A90 90 0 0 1 312 638" {...draw(0.2)} />
-          <motion.path d="M1211 583 A90 90 0 0 0 1127 636" {...draw(0.5)} />
-        </g>
-        <motion.g
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ delay: 1.1, duration: 0.6 }}
-          fill="#2845e0"
-          fontSize="40"
-          fontWeight="600"
-        >
-          <text x="262" y="590">90°</text>
-          <text x="1090" y="590" textAnchor="end">90°</text>
-        </motion.g>
-      </svg>
-    </div>
-  );
+const kinemaShots: Shot[] = [
+  { label: "En vivo", src: "/img/kinema-vivo.jpg", alt: "Un operador con los brazos levantados; la cámara marca hombros, codos y muñecas y muestra los ángulos 73,1 y 80,9 grados" },
+  { label: "Calibración", src: "/img/kinema.png", alt: "Pantalla de calibración con las indicaciones para colocarse frente a la cámara" },
+];
+
+function KinemaFigure() {
+  return <Showcase shots={kinemaShots} aspect="aspect-[4/3]" sizes="(min-width: 1024px) 560px, 100vw" />;
 }
 
 // La app midiendo: se dibuja la tarjeta de referencia, luego la pieza, y aparecen las cotas.
@@ -72,7 +54,7 @@ function MedidorFigure({ p }: { p: Project }) {
   const objPath = "M359 258L484 251L488 330L364 338Z";
   return (
     <div className="relative mx-auto aspect-[601/800] w-full max-w-[420px] overflow-hidden rounded-[var(--r-surface)] border border-line">
-      <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width: 1024px) 420px, 100vw" className="object-cover" />
+      <Image src={p.image} alt={p.imageAlt} fill quality={95} sizes="(min-width: 1024px) 420px, 100vw" className="object-cover" />
       <svg viewBox="0 0 601 800" className="absolute inset-0 h-full w-full" fill="none" aria-hidden="true" strokeLinejoin="round">
         {[
           { d: cardPath, delay: 0.1 },
@@ -165,7 +147,7 @@ function RunningScene() {
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 1, ease }}
       >
-        <Showcase shots={runningShots} aspect="aspect-[1800/947]" themeSwitch sizes="(min-width: 1152px) 1112px, 100vw" />
+        <Showcase shots={runningShots} aspect="aspect-[1280/686]" themeSwitch sizes="(min-width: 1152px) 1112px, 100vw" />
       </motion.div>
     </article>
   );
@@ -196,7 +178,44 @@ function ArcadeScene() {
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 1, ease }}
       >
-        <Showcase shots={arcadeShots} aspect="aspect-[1800/1272]" fit="contain" sizes="(min-width: 1024px) 600px, 100vw" />
+        <Showcase shots={arcadeShots} aspect="aspect-[1586/1122]" fit="contain" sizes="(min-width: 1024px) 600px, 100vw" />
+      </motion.div>
+    </article>
+  );
+}
+
+const f1Shots: Shot[] = [
+  { label: "Administrador", src: "/img/f1gest-admin.png", alt: "Panel de administración de F1Gest con las acciones laterales y la tabla de pilotos penalizados en la carrera" },
+];
+
+function F1GestScene() {
+  const reduce = useReducedMotion();
+  return (
+    <article className="grid items-center gap-10 py-14 md:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+      <motion.div
+        className="lg:order-1"
+        initial={reduce ? false : { opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 1, ease }}
+      >
+        <Showcase shots={f1Shots} aspect="aspect-[1264/812]" sizes="(min-width: 1024px) 640px, 100vw" />
+      </motion.div>
+      <motion.div
+        className="lg:order-2"
+        initial={reduce ? false : { opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.9, ease }}
+      >
+        <p className="text-ink2">{f1gest.status}</p>
+        <h3 className="font-display mt-3 text-[clamp(2.6rem,6vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
+          {f1gest.title}
+        </h3>
+        <p className="mt-3 text-xl font-medium text-accent">{f1gest.kind}</p>
+        <p className="mt-6 max-w-[46ch] text-lg text-ink2">{f1gest.summary}</p>
+        <p className="mt-4 max-w-[46ch] text-ink2">{f1gest.detail}</p>
+        <p className="mt-8 border-t border-line pt-4 font-mono text-sm text-ink2">{f1gest.stack.join("  /  ")}</p>
       </motion.div>
     </article>
   );
@@ -210,13 +229,14 @@ export function Featured() {
       </h2>
       <div className="mt-8 divide-y divide-line">
         <Scene p={featured[0]} flip={false}>
-          <KinemaFigure p={featured[0]} />
+          <KinemaFigure />
         </Scene>
         <Scene p={featured[1]} flip>
           <MedidorFigure p={featured[1]} />
         </Scene>
         <RunningScene />
         <ArcadeScene />
+        <F1GestScene />
       </div>
     </section>
   );

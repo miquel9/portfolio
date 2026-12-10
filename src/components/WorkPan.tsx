@@ -83,6 +83,7 @@ export function WorkPan() {
             <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--r-surface)] border border-line bg-bg2">
               <Image
                 src={p.image}
+                quality={90}
                 alt={p.imageAlt}
                 fill
                 sizes="(min-width: 768px) 52vw, 82vw"

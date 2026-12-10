@@ -52,6 +52,7 @@ export function Showcase({ shots, aspect, fit = "cover", themeSwitch, sizes }: P
               alt={shot.alt}
               fill
               sizes={sizes}
+              quality={90}
               className={fit === "contain" ? "object-contain" : "object-cover"}
             />
           </motion.div>
@@ -59,7 +60,7 @@ export function Showcase({ shots, aspect, fit = "cover", themeSwitch, sizes }: P
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-        <div role="tablist" aria-label="Pantallas" className="flex flex-wrap gap-x-6 gap-y-2">
+        <div role="tablist" aria-label="Pantallas" className={shots.length < 2 ? "hidden" : "flex flex-wrap gap-x-6 gap-y-2"}>
           {shots.map((s, i) => (
             <button
               key={s.label}

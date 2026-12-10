@@ -27,7 +27,7 @@ export const featured: Project[] = [
     id: "kinema",
     title: "Kinema Nexus",
     kind: "Teleoperación de un brazo UR5 con visión por computador",
-    status: "En desarrollo, en equipo, UPV",
+    status: "DAIDALONIC, en desarrollo y en equipo",
     summary:
       "Una cámara sigue el brazo del operador y el robot repite el movimiento. Detecto las articulaciones con YOLO Pose y calculo ángulos de hombro y codo.",
     detail:
@@ -60,6 +60,17 @@ export const running = {
   summary:
     "Importa rutas GPX, las dibuja sobre un mapa y calcula ritmo, desnivel y calorías. Incluye un resumen mensual con objetivos, anotaciones sobre el mapa y tema claro u oscuro.",
   stack: ["Java", "JavaFX", "Scene Builder", "GPX"],
+};
+
+export const f1gest = {
+  title: "F1Gest",
+  kind: "Aplicación de escritorio en C# para gestionar un campeonato de F1",
+  status: "Proyecto de prácticas, UPV",
+  summary:
+    "Un panel de control de carrera: da de alta pilotos, los contrata en una escudería, los añade a la carrera y anota los incidentes de pista. Los comisarios los investigan y aplican la sanción que corresponda.",
+  detail:
+    "La lógica está separada de la interfaz en una librería de clases con Entity Framework sobre SQL Server, y la cubren pruebas de diseño de objetos para cada entidad.",
+  stack: ["C#", ".NET Framework", "Windows Forms", "Entity Framework", "SQL Server"],
 };
 
 export const arcade = {

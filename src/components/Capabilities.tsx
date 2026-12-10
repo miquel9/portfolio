@@ -90,6 +90,7 @@ export function Capabilities() {
               >
                 <Image
                   src={current.image}
+                  quality={90}
                   alt={current.alt}
                   fill
                   sizes="480px"

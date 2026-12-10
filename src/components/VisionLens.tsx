@@ -20,8 +20,8 @@ import {
 
 // La foto es de 601 x 800; se enseña la franja y 215 a 735 donde están ambos objetos.
 const W = 601;
-const Y0 = 215;
-const H = 520;
+const Y0 = 150;
+const H = 450;
 const card = { x0: 62, x1: 318, y0: 335, y1: 497 };
 const obj = { x0: 359, x1: 488, y0: 250, y1: 338 };
 const hit = (b: typeof card, px: number, py: number) => px >= b.x0 && px <= b.x1 && py >= b.y0 && py <= b.y1;
@@ -107,7 +107,7 @@ export function VisionLens() {
     <div>
       <div
         ref={box}
-        className="relative aspect-[601/520] w-full overflow-hidden rounded-[var(--r-surface)] border border-line bg-bg2"
+        className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--r-surface)] border border-line bg-bg2"
         style={{ boxShadow: "var(--shadow)" }}
       >
         <Image
@@ -116,6 +116,7 @@ export function VisionLens() {
           width={601}
           height={800}
           priority
+          quality={95}
           sizes="(min-width: 1024px) 560px, 100vw"
           className={layer}
           style={{ top }}
@@ -126,6 +127,7 @@ export function VisionLens() {
             alt=""
             width={601}
             height={800}
+            quality={95}
             sizes="(min-width: 1024px) 560px, 100vw"
             className={layer}
             style={{ top }}
