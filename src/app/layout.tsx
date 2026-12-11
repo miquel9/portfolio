@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { dict } from "@/lib/i18n";
 import { site } from "@/lib/site";
-import { Backdrop } from "@/components/Backdrop";
-import { CursorRing } from "@/components/CursorRing";
+import { Background } from "@/components/Background";
+import { Cursor } from "@/components/Cursor";
 import { LangProvider } from "@/components/LangProvider";
 import { SkipLink } from "@/components/SkipLink";
 import "./globals.css";
@@ -78,8 +78,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <LangProvider>
           <SkipLink />
-          <Backdrop />
-          <CursorRing />
+          <Background />
+          <Cursor />
           {children}
         </LangProvider>
       </body>
