@@ -1,11 +1,15 @@
+"use client";
+
 import { logos } from "@/lib/site";
+import { useT } from "./LangProvider";
 
 // Una sola banda en toda la página: son muchas herramientas que no necesitan atención individual.
 export function StackMarquee() {
+  const t = useT();
   const row = [...logos, ...logos];
   return (
     <section
-      aria-label="Tecnologías con las que trabajo"
+      aria-label={t.marquee}
       className="marquee overflow-hidden border-y border-line py-9"
     >
       <ul className="marquee-track flex items-center gap-14 pr-14">

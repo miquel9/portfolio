@@ -5,7 +5,8 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { more } from "@/lib/site";
+import { moreMedia, stacks } from "@/lib/site";
+import { useT } from "./LangProvider";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -15,6 +16,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
   En móvil o con movimiento reducido es un carril normal con scroll táctil.
 */
 export function WorkPan() {
+  const t = useT();
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
@@ -62,7 +64,7 @@ export function WorkPan() {
   return (
     <section
       ref={root}
-      aria-label="Más trabajo"
+      aria-label={t.more.heading}
       className="relative overflow-hidden md:flex md:min-h-[100dvh] md:flex-col md:justify-center"
     >
       <div
@@ -71,24 +73,25 @@ export function WorkPan() {
       >
         <div className="w-[70vw] shrink-0 snap-start md:w-[26vw]">
           <h2 className="font-display text-[clamp(2.6rem,5.2vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
-            Más trabajo
+            {t.more.heading}
           </h2>
           <p className="mt-5 max-w-[26ch] text-lg text-ink2">
-            Herramientas pequeñas que alguien usa de verdad.
+            {t.more.sub}
           </p>
         </div>
 
-        {more.map((p) => (
-          <article key={p.id} className="w-[82vw] shrink-0 snap-center md:w-[52vw] md:max-w-[880px]">
+        {moreMedia.map((m) => {
+          const p = t.more[m.id];
+          return (
+          <article key={m.id} className="w-[82vw] shrink-0 snap-center md:w-[52vw] md:max-w-[880px]">
             <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--r-surface)] border border-line bg-bg2">
               <Image
-                src={p.image}
+                src={m.image}
                 quality={90}
-                alt={p.imageAlt}
+                alt={p.alt}
                 fill
                 sizes="(min-width: 768px) 52vw, 82vw"
-                className={p.fit === "contain" ? "object-contain p-6" : "object-cover"}
-                style={{ objectPosition: p.position }}
+                className="object-contain p-6"
               />
             </div>
             <div className="mt-6 grid gap-x-10 gap-y-2 md:grid-cols-[1fr_1.1fr]">
@@ -98,11 +101,12 @@ export function WorkPan() {
               </div>
               <div>
                 <p className="text-ink2">{p.summary}</p>
-                <p className="mt-3 font-mono text-sm text-accent">{p.stack.join("  /  ")}</p>
+                <p className="mt-3 font-mono text-sm text-accent">{stacks[m.id].join("  /  ")}</p>
               </div>
             </div>
           </article>
-        ))}
+          );
+        })}
         <div className="w-4 shrink-0 md:w-[8vw]" aria-hidden="true" />
       </div>
 

@@ -1,25 +1,9 @@
 "use client";
 
 import { useRef } from "react";
+import { useT } from "./LangProvider";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 
-const statement =
-  "Me interesa lo que pasa cuando el software sale de la pantalla: una cámara que entiende lo que ve, un robot que repite un gesto, un flujo que trabaja solo. Y también las herramientas pequeñas que un negocio usa todos los días.";
-
-const facts = [
-  {
-    title: "Ingeniería Informática, UPV",
-    text: "Grado en curso en la Universitat Politècnica de València.",
-  },
-  {
-    title: "1er premio, Feria Tecnológica UPV 2024",
-    text: "Una mesa arcade con Arduino y C++: Snake, Tetris y matriz de LEDs RGB, con la carcasa modelada en 3D.",
-  },
-  {
-    title: "Daidalonic, Kinema Nexus",
-    text: "Parte del equipo de robótica y visión que teleopera un brazo industrial UR5.",
-  },
-];
 
 function Word({ w, range, progress }: { w: string; range: [number, number]; progress: MotionValue<number> }) {
   const opacity = useTransform(progress, range, [0.18, 1]);
@@ -31,6 +15,9 @@ function Word({ w, range, progress }: { w: string; range: [number, number]; prog
 }
 
 export function About() {
+  const t = useT();
+  const statement = t.about.statement;
+  const facts = t.about.facts;
   const ref = useRef<HTMLParagraphElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
@@ -38,7 +25,7 @@ export function About() {
 
   return (
     <section id="sobre-mi" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24 md:py-36">
-      <h2 className="sr-only">Sobre mí</h2>
+      <h2 className="sr-only">{t.nav.about}</h2>
       <p
         ref={ref}
         className="font-display max-w-[28ch] text-[clamp(1.9rem,4.4vw,3.6rem)] font-medium leading-[1.12] tracking-[-0.03em] sm:max-w-[30ch]"
@@ -46,7 +33,7 @@ export function About() {
         {reduce
           ? statement
           : words.map((w, i) => (
-              <Word key={i} w={w} progress={scrollYProgress} range={[i / words.length, Math.min(1, (i + 3) / words.length)]} />
+              <Word key={`${t.about.statement.length}-${i}`} w={w} progress={scrollYProgress} range={[i / words.length, Math.min(1, (i + 3) / words.length)]} />
             ))}
       </p>
 

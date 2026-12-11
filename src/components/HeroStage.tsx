@@ -4,17 +4,16 @@ import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { VisionLens } from "./VisionLens";
+import { useT } from "./LangProvider";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const SECONDS = 8;
 
-const scenes = [
-  { id: "medidor", label: "Medidor, ve" },
-  { id: "kinema", label: "Kinema Nexus, se mueve" },
-] as const;
+const ids = ["medidor", "kinema"] as const;
 
 // Operador real en el sistema de teleoperación, con los ángulos calculados sobre la imagen.
 function KinemaPane() {
+  const t = useT();
   return (
     <div>
       <div
@@ -23,7 +22,7 @@ function KinemaPane() {
       >
         <Image
           src="/img/kinema-vivo.jpg"
-          alt="Un operador con los brazos levantados; la cámara marca hombros, codos y muñecas y muestra los ángulos 73,1 y 80,9 grados"
+          alt={t.stage.kinemaAlt}
           fill
           quality={95}
           sizes="(min-width: 1024px) 560px, 100vw"
@@ -32,12 +31,12 @@ function KinemaPane() {
       </div>
       <dl className="mt-4 grid grid-cols-2 gap-x-6 text-sm">
         <div>
-          <dt className="text-ink2">Articulaciones detectadas</dt>
-          <dd className="mt-0.5 font-mono text-ink">Hombros, codos y muñecas</dd>
+          <dt className="text-ink2">{t.stage.joints.k}</dt>
+          <dd className="mt-0.5 font-mono text-ink">{t.stage.joints.v}</dd>
         </div>
         <div>
-          <dt className="text-ink2">Ángulo de cada codo</dt>
-          <dd className="mt-0.5 font-mono text-ink">73,1° y 80,9°</dd>
+          <dt className="text-ink2">{t.stage.angles.k}</dt>
+          <dd className="mt-0.5 font-mono text-ink">{t.stage.angles.v}</dd>
         </div>
       </dl>
     </div>
@@ -45,6 +44,8 @@ function KinemaPane() {
 }
 
 export function HeroStage() {
+  const t = useT();
+  const scenes = ids.map((id) => ({ id, label: t.stage[id] }));
   const reduce = useReducedMotion();
   const [tab, setTab] = useState(0);
   const [auto, setAuto] = useState(true);
@@ -66,7 +67,7 @@ export function HeroStage() {
         </AnimatePresence>
       </div>
 
-      <div role="tablist" aria-label="Proyectos destacados" className="mt-6 grid grid-cols-2 gap-x-6">
+      <div role="tablist" aria-label={t.stage.tablist} className="mt-6 grid grid-cols-2 gap-x-6">
         {scenes.map((s, i) => {
           const active = tab === i;
           return (

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useT } from "./LangProvider";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -26,6 +27,7 @@ export function Showcase({ shots, aspect, fit = "cover", themeSwitch, sizes }: P
   const [tab, setTab] = useState(0);
   const [dark, setDark] = useState(false);
   const reduce = useReducedMotion();
+  const t = useT();
   const uid = useId();
   const shot = shots[tab];
   const src = dark && shot.darkSrc ? shot.darkSrc : shot.src;
@@ -60,7 +62,7 @@ export function Showcase({ shots, aspect, fit = "cover", themeSwitch, sizes }: P
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-        <div role="tablist" aria-label="Pantallas" className={shots.length < 2 ? "hidden" : "flex flex-wrap gap-x-6 gap-y-2"}>
+        <div role="tablist" aria-label={t.work.screens} className={shots.length < 2 ? "hidden" : "flex flex-wrap gap-x-6 gap-y-2"}>
           {shots.map((s, i) => (
             <button
               key={s.label}
@@ -86,10 +88,10 @@ export function Showcase({ shots, aspect, fit = "cover", themeSwitch, sizes }: P
         </div>
 
         {themeSwitch && (
-          <div role="group" aria-label="Tema de la aplicación" className="relative flex rounded-full border border-line p-1 text-sm">
+          <div role="group" aria-label={t.work.appTheme} className="relative flex rounded-full border border-line p-1 text-sm">
             {[
-              { v: false, t: "Claro" },
-              { v: true, t: "Oscuro" },
+              { v: false, t: t.work.light },
+              { v: true, t: t.work.dark },
             ].map((o) => (
               <button
                 key={o.t}

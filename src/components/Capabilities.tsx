@@ -4,25 +4,28 @@ import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Plus } from "@phosphor-icons/react";
-import { capabilities } from "@/lib/site";
+import { capabilityMedia } from "@/lib/site";
+import { useT } from "./LangProvider";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export function Capabilities() {
   const [open, setOpen] = useState(0);
   const reduce = useReducedMotion();
-  const current = capabilities[open];
+  const t = useT();
+  const caps = t.caps.items.map((c, i) => ({ ...c, ...capabilityMedia[i] }));
+  const current = caps[open];
 
   return (
-    <section id="hago" className="scroll-mt-20 bg-bg2 py-24 md:py-36">
+    <section id="hago" className="scroll-mt-20 bg-bg2/85 py-24 md:py-36">
       <div className="mx-auto max-w-6xl px-5">
         <h2 className="font-display max-w-[16ch] text-[clamp(2.6rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
-          En qué puedo ayudarte
+          {t.caps.heading}
         </h2>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <ul className="border-t border-line">
-            {capabilities.map((c, i) => {
+            {caps.map((c, i) => {
               const isOpen = open === i;
               return (
                 <li key={c.title} className="border-b border-line">
@@ -66,7 +69,7 @@ export function Capabilities() {
                         <div className="pb-8">
                           <p className="max-w-[48ch] text-lg text-ink2">{c.text}</p>
                           <p className="mt-5 text-sm text-ink2">
-                            Lo he usado en <span className="font-medium text-ink">{c.proof}</span>
+                            {t.caps.used} <span className="font-medium text-ink">{c.proof}</span>
                           </p>
                           <p className="mt-2 font-mono text-sm text-accent">{c.tools.join("  /  ")}</p>
                         </div>

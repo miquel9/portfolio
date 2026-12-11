@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { dict } from "@/lib/i18n";
 import { site } from "@/lib/site";
+import { Backdrop } from "@/components/Backdrop";
+import { CursorRing } from "@/components/CursorRing";
+import { LangProvider } from "@/components/LangProvider";
+import { SkipLink } from "@/components/SkipLink";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -24,15 +29,17 @@ const data = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Miquel Navarrete | Visión por computador, IA y aplicaciones a medida",
-  description:
-    "Estudiante de Ingeniería Informática en la UPV. Construyo sistemas de visión por computador, automatizaciones con IA y aplicaciones para negocios reales.",
+  title: dict.es.meta.title,
+  description: dict.es.meta.description,
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Miquel Navarrete",
     description:
       "Visión por computador, automatización con IA y aplicaciones a medida.",
     type: "website",
     locale: "es_ES",
+    alternateLocale: ["en_GB", "ca_ES"],
+    url: site.url,
   },
 };
 
@@ -44,6 +51,17 @@ export const viewport: Viewport = {
 };
 
 // Aplica el tema guardado antes de pintar para evitar el parpadeo.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.fullName,
+  url: site.url,
+  email: site.email,
+  jobTitle: "Computer Engineering student",
+  alumniOf: "Universitat Politècnica de València",
+  sameAs: [site.github, site.linkedin],
+};
+
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t}}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -56,7 +74,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="grain min-h-dvh">{children}</body>
+      <body className="grain min-h-dvh">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <LangProvider>
+          <SkipLink />
+          <Backdrop />
+          <CursorRing />
+          {children}
+        </LangProvider>
+      </body>
     </html>
   );
 }

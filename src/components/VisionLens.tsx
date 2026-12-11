@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useT } from "./LangProvider";
 import { useEffect, useRef } from "react";
 import {
   motion,
@@ -27,6 +28,7 @@ const obj = { x0: 359, x1: 488, y0: 250, y1: 338 };
 const hit = (b: typeof card, px: number, py: number) => px >= b.x0 && px <= b.x1 && py >= b.y0 && py <= b.y1;
 
 export function VisionLens() {
+  const t = useT();
   const box = useRef<HTMLDivElement>(null);
   const cardTag = useRef<HTMLDivElement>(null);
   const objTag = useRef<HTMLDivElement>(null);
@@ -112,7 +114,7 @@ export function VisionLens() {
       >
         <Image
           src="/img/medida-raw.jpg"
-          alt="Una tarjeta bancaria y una pieza roja sobre una mesa de madera"
+          alt={t.lens.alt}
           width={601}
           height={800}
           priority
@@ -142,12 +144,12 @@ export function VisionLens() {
 
       <dl className="mt-4 grid grid-cols-2 gap-x-6 text-sm">
         <div ref={cardTag} className="transition-opacity duration-300">
-          <dt className="text-ink2">Referencia</dt>
-          <dd className="mt-0.5 font-mono text-ink">Tarjeta ID-1, 85,60 x 53,98 mm</dd>
+          <dt className="text-ink2">{t.lens.ref.k}</dt>
+          <dd className="mt-0.5 font-mono text-ink">{t.lens.ref.v}</dd>
         </div>
         <div ref={objTag} className="transition-opacity duration-300">
-          <dt className="text-ink2">Medida de la pieza</dt>
-          <dd className="mt-0.5 font-mono text-ink">44,1 x 28,6 mm, ± 1,0</dd>
+          <dt className="text-ink2">{t.lens.piece.k}</dt>
+          <dd className="mt-0.5 font-mono text-ink">{t.lens.piece.v}</dd>
         </div>
       </dl>
     </div>

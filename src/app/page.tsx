@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       <Nav />
-      <main>
+      <main id="contenido">
         <Hero />
         <Featured />
         <WorkPan />
